@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --primary-color: #03dac6;
+            --text-color: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            box-sizing: border-box;
+            background-image: radial-gradient(circle at 50% -20%, #2c2c2c, transparent 60%);
+        }
+
+        .container {
+            background-color: var(--surface-color);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .animal-name {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0 2rem;
+            text-transform: capitalize;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(3, 218, 198, 0.3);
+        }
+
+        .back-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            border-bottom-color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Genial, tu animal favorito es:</h2>
+        <!-- El texto {{ANIMAL}} será reemplazado dinámicamente por el servidor -->
+        <div class="animal-name">{{ANIMAL}}</div>
+        <a href="/" class="back-link">← Probar con otro animal</a>
+    </div>
+</body>
+</html>
